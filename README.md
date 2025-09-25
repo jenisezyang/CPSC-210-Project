@@ -18,3 +18,11 @@ The portfolio tracker will contain methods that allows users to calculate:
 
 ## Area of Interest 
 I'm aiming to pursue a career within finance and computer science and I've also recently been getting into investments myself so I think it would be interesting to try and build something that others can use to start getting into investing. 
+
+## User Stories 
+- As a user, I want to add a new stock to my portfolio by entering the ticker, current price (purchase price), and number of shares so I can start tracking it.
+- As a user, I want to view my entire portfolio with the number of shares and average cost for each holding. 
+- As a user, I want to buy additional shares of a stock at a new price so the average cost per share updates automatically.
+- As a user, I want to be able to sell any number of shares from my portfolio and have the total gains/losses returned to me. 
+- As a user, I want to be able to view the unrealized profits or losses for a certain holding at this point in time. 
+- As a user, I want to identify the top positive or negative movers so I can view the top performers. 
