@@ -12,7 +12,7 @@ public class TestHolding {
     @BeforeEach
     void runBefore() {
         testStock = new Stock("AAPL", "Apple", 250, "NASDAQ", "Technology");
-        testHolding = new Holding(testStock, testStock.getCurrentPrice, 10); 
+        testHolding = new Holding(testStock, testStock.getCurrentPrice(), 10); 
     }
 
     @Test
