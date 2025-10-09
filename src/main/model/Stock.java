@@ -19,32 +19,32 @@ public class Stock {
 
     // EFFECTS: gets the ticker of this Stock 
     public String getTicker() {
-        return null; //stub
+        return this.ticker;
     }
 
     // EFFECTS: gets the name of this Stock
     public String getName() {
-        return null; //stub
+        return this.name;
     }
 
     // EFFECTS: gets the current price of this Stock
     public double getCurrentPrice() {
-        return 0; //stub
+        return this.currentPrice;
     }
 
     // EFFECTS: gets the exchange on which this Stock is traded
     public String getExchange() {
-        return null; //stub
+        return this.exchange;
     }
 
     // EFFECTS: changes the current price of the Stock to the new price 
     public void setCurrentPrice (double newPrice) {
-        //stub
+        this.currentPrice = newPrice;
     }
 
     // EFFECTS: gets the industry that this company is in 
     public String getSector() {
-        return null;
+        return this.sector;
     }
 
 }
