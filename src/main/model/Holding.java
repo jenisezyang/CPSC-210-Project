@@ -1,21 +1,21 @@
 package model;
 
 public class Holding {
-    private final Asset asset; 
+    private final Stock stock; 
     private int shares; 
     private double avgCost; 
 
 // REQUIRES: initPrice must be greater than 0, initShares must be greater than 0
 // EFFECTS: constructs a holding of an asset, the initial purchased price
 //          and the initial number of shares purchased 
-public Holding(Asset asset, double initPrice, int initShares) {
-    this.asset = asset;
+public Holding(Stock stock, double initPrice, int initShares) {
+    this.stock = stock;
     this.avgCost = initPrice;
     this.shares = initShares;
 }
 
 // EFFECTS: gets the asset that this holding is a part of 
-public Asset getAsset() {
+public Stock getStock() {
     return null;
 }
 

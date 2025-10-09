@@ -17,7 +17,7 @@ public class TestHolding {
 
     @Test
     void testConstructor() {
-        assertEquals(testStock, testHolding.getAsset());
+        assertEquals(testStock, testHolding.getStock());
         assertEquals(250, testHolding.getAvgCost());
         assertEquals(10, testHolding.getShares());
     }
