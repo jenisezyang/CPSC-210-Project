@@ -51,6 +51,18 @@ public class TestHolding {
         assertEquals(0.2, testHolding.percentReturn(300, 250));
     }
 
+    @Test
+    void testSetShares() {
+        testHolding.setShares(20);
+        assertEquals(20, testHolding.getShares());
+    }
+
+    @Test
+    void testSetAvgCost() {
+        testHolding.setAvgCost(1000);
+        assertEquals(1000, testHolding.getAvgCost());
+    }
+
 
 
 

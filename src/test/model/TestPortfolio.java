@@ -34,6 +34,7 @@ public class TestPortfolio {
         assertEquals("NVDA", holding.getStock().getTicker());
         assertEquals(10, holding.getShares());
         assertEquals(180, holding.getAvgCost());
+        assertNull(testPortfolio.getHoldingByName("APPL"));
     }
 
     @Test
@@ -63,9 +64,11 @@ public class TestPortfolio {
 
     @Test
     public void testTopMover() {
-        testPortfolio.buyNewStock("TSLA", "Tesla", 430, 10, "Consumer Discretionary", "NASDAQ"); 
         testPortfolio.buyNewStock("NVDA", "Nvdia", 180, 10, "Technology", "NASDAQ");
+        testPortfolio.buyNewStock("NFLX", "Netflix", 1000, 3, "Communication Servicees", "NASDAQ");
+        testPortfolio.buyNewStock("TSLA", "Tesla", 430, 10, "Consumer Discretionary", "NASDAQ"); 
         testPortfolio.getHoldingByName("TSLA").getStock().setCurrentPrice(530);
+        testPortfolio.getHoldingByName("NFLX").getStock().setCurrentPrice(900);
         testPortfolio.getHoldingByName("NVDA").getStock().setCurrentPrice(150);
         Holding h = testPortfolio.topMover();
         assertNotNull(h);
