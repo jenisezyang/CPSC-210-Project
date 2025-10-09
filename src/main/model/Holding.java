@@ -14,6 +14,20 @@ public Holding(Asset asset, double initPrice, int initShares) {
     this.shares = initShares;
 }
 
+// EFFECTS: gets the asset that this holding is a part of 
+public Asset getAsset() {
+    return null;
+}
+
+// EFFECTS: gets the initial price of the holding 
+public double getAvgCost() {
+    return 0; 
+}
+
+// EFFECTS: gets the initial number of shares purchased
+public int getShares() {
+    return 0;
+}
 public void setAvgCost(double avgCost) {
     //null 
 }
@@ -39,12 +53,12 @@ public void sell(double price, int qty) {
 
 // EFFECTS: calculates the market value of the holding based on the current price
 //          not the average cost of the shares 
-public double marketValue() {
+public double marketValue(double recentPrice) {
     //null 
 }
 
 // EFFECTS: calculates the dollars lost or gained based on current price and average cost 
-public double unrealizedPL() {
+public double unrealizedPL(double recentPrice, double avgCost) {
     //null 
 }
 
