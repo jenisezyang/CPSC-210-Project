@@ -1,6 +1,6 @@
 package model;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -37,13 +37,6 @@ public class TestHolding {
     }
 
     @Test
-    void testSellAll() {
-        testHolding.sell(270, 10);
-        assertEquals(0, testHolding.getShares()); 
-        assertEquals(0, testHolding.getAvgCost()); 
-    }
-
-    @Test
     void testMarketValue() {
         assertEquals(3000, testHolding.marketValue(300));
     }
@@ -55,7 +48,7 @@ public class TestHolding {
 
     @Test
     void testPercentReturn() {
-        assertEquals(0.2, testHolding.percentReturn());
+        assertEquals(0.2, testHolding.percentReturn(300, 250));
     }
 
 

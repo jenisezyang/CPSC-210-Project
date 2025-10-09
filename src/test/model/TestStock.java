@@ -10,7 +10,7 @@ public class TestStock {
     
     @BeforeEach
     void runBefore() {
-        testStock = new Stock("AAPL", "Apple", 250, "NASDAQ", "Technology");
+        testStock = new Stock("APPL", "Apple", 250, "NASDAQ", "Technology");
     }
 
     @Test

@@ -50,9 +50,7 @@ public void buy(double price, int qty) {
 // MODIFIES: this
 // EFFECTS: updates the holding to reflect the shares sold 
 public void sell(double price, int qty) {
-    int newTotal = this.shares - qty; 
-    this.avgCost = ((this.avgCost * this.shares) - (price * qty)) / newTotal; 
-    this.shares = newTotal; 
+    this.shares -= qty;
 }
 
 // EFFECTS: calculates the market value of the holding based on the current price
@@ -69,8 +67,8 @@ public double unrealizedPL(double recentPrice, double avgCost) {
 }
 
 // EFFECTS: calculate the percentage of return on this holding (could be negative or positive)
-public double percentReturn() {
-    double unrealizedPL = unrealizedPL(this.shares, this.avgCost); 
+public double percentReturn(double recentPrice, double avgCost) {
+    double unrealizedPL = unrealizedPL(recentPrice, avgCost); 
     double percentReturn = unrealizedPL / (this.avgCost * this.shares); 
     return percentReturn; 
 }

@@ -4,48 +4,77 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Portfolio {
-    protected List<Holding> holdings; 
+    public List<Holding> holdings; 
 
     public Portfolio() {
-        this.holdings = new ArrayList<> (); 
+        this.holdings = new ArrayList<> ();
     }
 
     // REQUIRES: price > 0, shares > 0
     // MODIFIES: this 
     // EFFECTS: opens a new holding position in the Portfolio
     public void buyNewStock(String ticker, String name, double price, int shares, String sector, String exchange){
-        // null
+        Stock newStock = new Stock(ticker, name, price, exchange, sector);
+        Holding newHolding = new Holding(newStock, price, shares); 
+        holdings.add(newHolding); 
     }
 
     // REQUIRES: price > 0, shares > 0, holding with this ticker exists in Portfolio already 
     // MODIFIES: this
     // EFFECTS: updates the existing holding with the new purchase  
-    public void buy(Stock nVDA, double price, int shares){ 
-        //null 
+    public void buy(Stock name, double price, int shares){ 
+        Holding holding = getHoldingByName(name.getTicker());
+        holding.buy(price, shares);
+        holding.getStock().setCurrentPrice(price);
     }
 
     // EFFECTS: takes in a ticker name and returns the holding
     public Holding getHoldingByName(String ticker) {
-        return null; //stub
+        for (Holding h : holdings) {
+            if (h.getStock().getTicker().equals(ticker)){
+                return h;
+            }
+        }
+        return null;
     }
 
     // REQUIRES: price > 0, holding shares > shares, holding with this ticker exists in Portfolio already
     // MODIFIES: this 
     // EFFECTS: updates the existing holding with the new sale 
-    public void sell(Stock nVDA, double price, int shares){ 
-        //null 
+    public void sell(Stock name, double price, int shares){ 
+        Holding holding = getHoldingByName(name.getTicker()); 
+        holding.sell(price, shares);
     }
 
     // EFFECTS: returns total unrealized profit/loss across all holdings in portfolio 
     public double totalUnrealizedPL() {
-        return 0; //null 
+        double sum = 0; 
+
+        for (Holding h : holdings) {
+            double current = h.getStock().getCurrentPrice();
+            sum += (current - h.getAvgCost()) * h.getShares();
+        }
+        return sum;
     }
 
     // REQUIRES: holdings must have size >= 1
     // EFFECTS: analyzes the portfolio's holdings and returns the singular top mover 
     public Holding topMover() {
-        return null; //null 
+        Holding topMover = holdings.get(0);
+        double unrealizedPL = (topMover.getStock().getCurrentPrice()/topMover.getAvgCost()) - 1; 
+        double absValue = unrealizedPL * unrealizedPL; 
+
+        for (int i = 1; i < holdings.size(); i++) {
+            Holding current = holdings.get(i); 
+            double unrealizedPLCurrent = (current.getStock().getCurrentPrice()/current.getAvgCost()) - 1; 
+            double absValueCurrent = unrealizedPLCurrent * unrealizedPLCurrent; 
+            if (absValueCurrent > absValue) {
+                absValue = absValueCurrent; 
+                topMover = current; 
+            }
+        }
+
+        return topMover;
+        }
     }
 
-
-}
