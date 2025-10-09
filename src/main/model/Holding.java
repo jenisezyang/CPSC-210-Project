@@ -1,0 +1,58 @@
+package model;
+
+public class Holding {
+    private final Asset asset; 
+    private int shares; 
+    private double avgCost; 
+
+// REQUIRES: initPrice must be greater than 0, initShares must be greater than 0
+// EFFECTS: constructs a holding of an asset, the initial purchased price
+//          and the initial number of shares purchased 
+public Holding(Asset asset, double initPrice, int initShares) {
+    this.asset = asset;
+    this.avgCost = initPrice;
+    this.shares = initShares;
+}
+
+public void setAvgCost(double avgCost) {
+    //null 
+}
+
+public void setShares(int shares) {
+    //null
+}
+
+// REQUIRES: price > 0, qty > 0 and qty must be integer
+// MODIFIES: this 
+// EFFECTS: updates the holding to reflect this additional purchase
+//          and recalculates the average price
+public void buy(double price, int qty) {
+    //null
+}
+
+// REQUIRES: price > 0, shares held > qty and qty must be integer 
+// MODIFIES: this
+// EFFECTS: updates the holding to reflect the shares sold 
+public void sell(double price, int qty) {
+    //null 
+}
+
+// EFFECTS: calculates the market value of the holding based on the current price
+//          not the average cost of the shares 
+public double marketValue() {
+    //null 
+}
+
+// EFFECTS: calculates the dollars lost or gained based on current price and average cost 
+public double unrealizedPL() {
+    //null 
+}
+
+// EFFECTS: calculate the percentage of return on this holding (could be negative or positive)
+public double percentReturn() {
+    //null 
+}
+
+}
+
+

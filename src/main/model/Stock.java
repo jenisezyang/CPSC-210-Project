@@ -10,6 +10,7 @@ public class Stock extends Asset {
         this.sector = sector;
     }
 
+    // EFFECTS: gets the industry that this company is in 
     public String getSector() {
         return null;
     }

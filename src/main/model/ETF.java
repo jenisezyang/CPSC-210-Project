@@ -12,10 +12,11 @@ public class ETF extends Asset {
         this.merRatio = merRatio; 
     }
 
+    // EFFECTS: gets the index that this ETF aims to track
     public String getIndex() {
         return null;
     }
-
+    // EFFECTS: gets the MER ratio that a person pays to hold this ETF 
     public String getMerRatio() {
         return null;
     }
