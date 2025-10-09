@@ -16,24 +16,24 @@ public Holding(Stock stock, double initPrice, int initShares) {
 
 // EFFECTS: gets the asset that this holding is a part of 
 public Stock getStock() {
-    return null;
+    return this.stock;
 }
 
 // EFFECTS: gets the initial price of the holding 
 public double getAvgCost() {
-    return 0; 
+    return this.avgCost;
 }
 
 // EFFECTS: gets the initial number of shares purchased
 public int getShares() {
-    return 0;
+    return this.shares;
 }
 public void setAvgCost(double avgCost) {
-    //null 
+    this.avgCost = avgCost; 
 }
 
 public void setShares(int shares) {
-    //null
+    this.shares = shares; 
 }
 
 // REQUIRES: price > 0, qty > 0 and qty must be integer
@@ -41,30 +41,38 @@ public void setShares(int shares) {
 // EFFECTS: updates the holding to reflect this additional purchase
 //          and recalculates the average price
 public void buy(double price, int qty) {
-    //null
+    int newTotal = this.shares + qty; 
+    this.avgCost = ((this.avgCost * this.shares) + (price * qty)) / newTotal; 
+    this.shares = newTotal;
 }
 
 // REQUIRES: price > 0, shares held > qty and qty must be integer 
 // MODIFIES: this
 // EFFECTS: updates the holding to reflect the shares sold 
 public void sell(double price, int qty) {
-    //null 
+    int newTotal = this.shares - qty; 
+    this.avgCost = ((this.avgCost * this.shares) - (price * qty)) / newTotal; 
+    this.shares = newTotal; 
 }
 
 // EFFECTS: calculates the market value of the holding based on the current price
 //          not the average cost of the shares 
 public double marketValue(double recentPrice) {
-    //null 
+    double marketValue = recentPrice * this.shares; 
+    return marketValue; 
 }
 
 // EFFECTS: calculates the dollars lost or gained based on current price and average cost 
 public double unrealizedPL(double recentPrice, double avgCost) {
-    //null 
+    double unrealizedPL = (recentPrice * this.shares) - (avgCost * this.shares);
+    return unrealizedPL; 
 }
 
 // EFFECTS: calculate the percentage of return on this holding (could be negative or positive)
 public double percentReturn() {
-    //null 
+    double unrealizedPL = unrealizedPL(this.shares, this.avgCost); 
+    double percentReturn = unrealizedPL / (this.avgCost * this.shares); 
+    return percentReturn; 
 }
 
 }
