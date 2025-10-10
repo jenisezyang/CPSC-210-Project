@@ -52,6 +52,7 @@ public class Holding {
     // EFFECTS: updates the holding to reflect the shares sold
     public void sell(double price, int qty) {
         this.shares -= qty;
+        stock.setCurrentPrice(price);
     }
 
     // EFFECTS: calculates the market value of the holding based on the current
@@ -73,7 +74,7 @@ public class Holding {
     // negative or positive)
     public double percentReturn(double recentPrice, double avgCost) {
         double unrealizedPL = unrealizedPL(recentPrice, avgCost);
-        double percentReturn = unrealizedPL / (this.avgCost * this.shares);
+        double percentReturn = (unrealizedPL / (this.avgCost * this.shares))*100;
         return percentReturn;
     }
 

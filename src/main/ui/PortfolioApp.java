@@ -165,7 +165,7 @@ public class PortfolioApp {
             double percentReturn = holding.percentReturn(currentPrice, avgCost);
 
             System.out.println(ticker + " - " + name + ", " + shares + " shares with an average cost of $" + avgCost
-                    + ", unrealized Profit/Losses of $" + unrealizedPL + " and percent return of " + percentReturn
+                    + ", unrealized Profit/Losses of $" + unrealizedPL + " and % return of " + percentReturn
                     + "%");
         }
 
