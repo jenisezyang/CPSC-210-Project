@@ -9,15 +9,15 @@ public class Stock {
     private String exchange;
     private String sector;
 
-    public Stock (String ticker, String name, double currentPrice, String exchange, String sector) {
+    public Stock(String ticker, String name, double currentPrice, String exchange, String sector) {
         this.ticker = ticker;
-        this.name = name; 
+        this.name = name;
         this.currentPrice = currentPrice;
         this.exchange = exchange;
         this.sector = sector;
     }
 
-    // EFFECTS: gets the ticker of this Stock 
+    // EFFECTS: gets the ticker of this Stock
     public String getTicker() {
         return this.ticker;
     }
@@ -37,12 +37,12 @@ public class Stock {
         return this.exchange;
     }
 
-    // EFFECTS: changes the current price of the Stock to the new price 
-    public void setCurrentPrice (double newPrice) {
+    // EFFECTS: changes the current price of the Stock to the new price
+    public void setCurrentPrice(double newPrice) {
         this.currentPrice = newPrice;
     }
 
-    // EFFECTS: gets the industry that this company is in 
+    // EFFECTS: gets the industry that this company is in
     public String getSector() {
         return this.sector;
     }

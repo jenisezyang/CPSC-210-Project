@@ -2,7 +2,6 @@ package model;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestPortfolio {
@@ -15,14 +14,19 @@ public class TestPortfolio {
 
     @Test
     public void testConstructor() {
-        assertEquals(0, testPortfolio.holdings.size());
+        assertEquals(0, testPortfolio.getHoldings().size());
     }
+
+    // @Test
+    // public void testGetHoldings() {
+    //     assertEquals(testPortfolio.holdings, testPortfolio.getHoldings());
+    // }
 
     @Test
     public void testNewStock() {
-        assertEquals(0, testPortfolio.holdings.size());
+        assertEquals(0, testPortfolio.getHoldings().size());
         testPortfolio.buyNewStock("NVDA", "Nvdia", 180, 10, "NASDAQ", "Technology"); 
-        assertEquals(1, testPortfolio.holdings.size());       
+        assertEquals(1, testPortfolio.getHoldings().size());       
     }
 
     @Test

@@ -52,9 +52,7 @@ public class PortfolioApp {
     }
 
     public void handleViewCommands(String input) {
-
         printDivider();
-
         switch (input) {
             case "b":
                 buyExistingOnly();
@@ -74,8 +72,6 @@ public class PortfolioApp {
             case "q":
                 System.out.println("Returning to the menu...");
                 break;
-            default:
-                System.out.println("Invalid action attempted. Please try again.");
         }
         printDivider();
 
