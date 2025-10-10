@@ -56,8 +56,7 @@ public class Holding {
     }
 
     // EFFECTS: calculates the market value of the holding based on the current
-    // price
-    // not the average cost of the shares
+    // price not the average cost of the shares
     public double marketValue(double recentPrice) {
         double marketValue = recentPrice * this.shares;
         return marketValue;
