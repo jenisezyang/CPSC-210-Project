@@ -10,6 +10,11 @@ public class Portfolio {
         this.holdings = new ArrayList<> ();
     }
 
+    // EFFECTS: returns the complete list of holdings in this portfolio
+    public List<Holding> getHoldings() {
+        return holdings; 
+    }
+
     // REQUIRES: price > 0, shares > 0
     // MODIFIES: this 
     // EFFECTS: opens a new holding position in the Portfolio
@@ -22,8 +27,8 @@ public class Portfolio {
     // REQUIRES: price > 0, shares > 0, holding with this ticker exists in Portfolio already 
     // MODIFIES: this
     // EFFECTS: updates the existing holding with the new purchase  
-    public void buy(Stock name, double price, int shares){ 
-        Holding holding = getHoldingByName(name.getTicker());
+    public void buy(String ticker, double price, int shares){ 
+        Holding holding = getHoldingByName(ticker);
         holding.buy(price, shares);
         holding.getStock().setCurrentPrice(price);
     }
@@ -41,8 +46,8 @@ public class Portfolio {
     // REQUIRES: price > 0, holding shares > shares, holding with this ticker exists in Portfolio already
     // MODIFIES: this 
     // EFFECTS: updates the existing holding with the new sale 
-    public void sell(Stock name, double price, int shares){ 
-        Holding holding = getHoldingByName(name.getTicker()); 
+    public void sell(String name, double price, int shares){ 
+        Holding holding = getHoldingByName(name); 
         holding.sell(price, shares);
     }
 
