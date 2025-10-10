@@ -3,7 +3,6 @@ package ui;
 import java.util.List;
 import java.util.Scanner;
 
-
 import model.Holding;
 import model.Portfolio;
 
@@ -150,16 +149,35 @@ public class PortfolioApp {
     }
 
     // EFFECTS: Prints the list of current holdings in the portfolio
-    public List<Holding> viewHoldings() {
+    public void viewHoldings() {
         List<Holding> holdings = this.portfolio.getHoldings();
-        if (holdings == null)
+
+        if (holdings == null) {
             System.out.println("Your portfolio is currently empty. Invest your money!");
-        return holdings;
+            return;
+        }
+
+        System.out.println("Here are your current holdings in your portfolio!");
+
+        for (Holding holding : holdings) {
+            String ticker = holding.getStock().getTicker();
+            String name = holding.getStock().getName();
+            int shares = holding.getShares();
+            double avgCost = holding.getAvgCost();
+            double currentPrice = holding.getStock().getCurrentPrice();
+            double unrealizedPL = holding.unrealizedPL(currentPrice, avgCost);
+            double percentReturn = holding.percentReturn(currentPrice, avgCost);
+
+            System.out.println(ticker + " - " + name + ", " + shares + " shares with an average cost of $" + avgCost
+                    + ", unrealized Profit/Losses of $" + unrealizedPL + " and percent return of " + percentReturn
+                    + "%");
+        }
+
     }
 
     public void revealTopMover() {
         Holding top = this.portfolio.topMover();
-        System.out.println("Top mover:" + top.getStock().getTicker());
+        System.out.println("Top mover: " + top.getStock().getTicker());
     }
 
     private void printDivider() {

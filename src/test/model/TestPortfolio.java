@@ -7,11 +7,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestPortfolio {
     private Portfolio testPortfolio;
-    private Stock NVDA;
 
     @BeforeEach
     void runBefore() {
-        NVDA = new Stock("NVDA", "Nvdia", 180, "NASDAQ", "Technology"); 
         testPortfolio = new Portfolio(); 
     }
 
@@ -40,7 +38,7 @@ public class TestPortfolio {
     @Test
     public void testBuy() {
         testPortfolio.buyNewStock("NVDA", "Nvdia", 180, 10, "Technology", "NASDAQ");
-        testPortfolio.buy(NVDA, 200, 10);
+        testPortfolio.buy("NVDA", 200, 10);
         Holding h = testPortfolio.getHoldingByName("NVDA");
         assertEquals(20, h.getShares());
         assertEquals((200*10 + 180*10)/h.getShares(), h.getAvgCost());
@@ -49,7 +47,7 @@ public class TestPortfolio {
     @Test
     public void testSell() {
         testPortfolio.buyNewStock("NVDA", "Nvdia", 180, 10, "Technology", "NASDAQ");
-        testPortfolio.sell(NVDA, 210, 8);
+        testPortfolio.sell("NVDA", 210, 8);
         Holding h = testPortfolio.getHoldingByName("NVDA");
         assertEquals(2, h.getShares());
         assertEquals(180, h.getAvgCost());
@@ -58,7 +56,7 @@ public class TestPortfolio {
     @Test
     public void testUnrealizedPL() {
         testPortfolio.buyNewStock("NVDA", "Nvdia", 180, 10, "Technology", "NASDAQ");
-        testPortfolio.buy(NVDA, 190, 10);
+        testPortfolio.buy("NVDA", 190, 10);
         assertEquals(100, testPortfolio.totalUnrealizedPL()); 
     }
 
