@@ -26,3 +26,5 @@ I'm aiming to pursue a career within finance and computer science and I've also 
 - As a user, I want to be able to sell any number of shares from my portfolio and have the total gains/losses returned to me. 
 - As a user, I want to be able to view the unrealized profits or losses for a certain holding at this point in time. 
 - As a user, I want to be able to identify the top positive or negative movers so I can view the top performers. 
+- As a user, I want to be able to save my portfolio to file (if I so choose). 
+- As a user, I want to be able to load my portfolio from pile (if I so choose).
