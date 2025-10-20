@@ -3,10 +3,12 @@ package ui;
 import java.util.List;
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Holding;
 import model.Portfolio;
 
 // Portfolio Application
+@ExcludeFromJacocoGeneratedReport
 public class PortfolioApp {
     private Portfolio portfolio;
     private Scanner scanner;

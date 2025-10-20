@@ -2,6 +2,7 @@ package model;
 
 // Represents a stock having a ticker, name, price, exchange
 // on which it is traded, and industry sector 
+
 public class Stock {
     private String ticker;
     private String name;

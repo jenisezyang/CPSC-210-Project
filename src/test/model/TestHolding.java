@@ -1,9 +1,13 @@
 package model;
 
 import org.junit.jupiter.api.Test;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
+@ExcludeFromJacocoGeneratedReport
 public class TestHolding {
     private Holding testHolding;
     private Stock testStock;
@@ -47,7 +51,7 @@ public class TestHolding {
 
     @Test
     void testPercentReturn() {
-        assertEquals(0.2, testHolding.percentReturn(300, 250));
+        assertEquals(20, testHolding.percentReturn(300, 250));
     }
 
     @Test
