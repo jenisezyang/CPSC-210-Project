@@ -1,6 +1,10 @@
 package model;
 
-public class Holding {
+import org.json.JSONObject;
+
+import persistance.Writable;
+
+public class Holding implements Writable{
     private final Stock stock;
     private int shares;
     private double avgCost;
@@ -75,6 +79,12 @@ public class Holding {
         double unrealizedPL = unrealizedPL(recentPrice, avgCost);
         double percentReturn = (unrealizedPL / (this.avgCost * this.shares))*100;
         return percentReturn;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 
 }
