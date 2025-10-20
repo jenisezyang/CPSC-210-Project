@@ -1,5 +1,7 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -10,6 +12,7 @@ import model.Portfolio;
 // Portfolio Application
 @ExcludeFromJacocoGeneratedReport
 public class PortfolioApp {
+    private static final String DATA_PATH = "./data/portfolio.json";
     private Portfolio portfolio;
     private Scanner scanner;
     private boolean isAppRunning;
@@ -49,6 +52,8 @@ public class PortfolioApp {
         System.out.println("s: sells a number of shares from a holding");
         System.out.println("v: view all holdings in Portfolio");
         System.out.println("t: show top mover, regardless of if negative or positive");
+        System.out.println("save: save portfolio to ./data/portfolio.json");
+        System.out.println("load: loard portfolio from ./data/portfolio.json");
         System.out.println("q: exits the application");
         printDivider();
     }
@@ -71,6 +76,10 @@ public class PortfolioApp {
             case "t":
                 revealTopMover();
                 break;
+            case "save": 
+                savePortfolio();
+            case "load": 
+                loadPortfolio();
             case "q":
                 System.out.println("Returning to the menu...");
                 break;
@@ -176,6 +185,28 @@ public class PortfolioApp {
     public void revealTopMover() {
         Holding top = this.portfolio.topMover();
         System.out.println("Top mover: " + top.getStock().getTicker());
+    }
+
+    private void savePortfolio() {
+        persistance.JsonWriter writer = new persistance.JsonWriter(DATA_PATH);
+        try {
+            writer.open();
+            writer.write(this.portfolio);
+            writer.close();
+            System.out.println("Saved to " + DATA_PATH);
+        } catch (FileNotFoundException e) {
+            System.out.println("ERROR: could not open " + DATA_PATH + " for updating.");
+        }
+    }
+
+    private void loadPortfolio() {
+        persistance.JsonReader reader = new persistance.JsonReader(DATA_PATH);
+        try {
+            this.portfolio = reader.read();
+            System.out.println("Loaded in from " + DATA_PATH);
+        } catch (IOException e) {
+            System.out.println("ERROR: could not read " + DATA_PATH + ".");
+        }
     }
 
     private void printDivider() {
