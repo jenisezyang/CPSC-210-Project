@@ -1,11 +1,9 @@
 package test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
-
-import org.junit.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Holding;
@@ -34,12 +32,12 @@ public class JsonWriterTest extends JsonTest {
     public void testWriterEmptyPortfolio() {
         try {
             Portfolio p = new Portfolio();
-            JsonWriter writer = new JsonWriter("./data/testWriterEmptyPortfolio");
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyPortfolio.json");
             writer.open();
             writer.write(p);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testReaderEmptyPortfolio");
+            JsonReader reader = new JsonReader("./data/testWriterEmptyPortfolio.json");
             p = reader.read();
             assertEquals(0, p.getHoldings().size());
         } catch (IOException e) {
@@ -53,20 +51,22 @@ public class JsonWriterTest extends JsonTest {
             Portfolio p = new Portfolio();
             p.buyNewStock("AAPL", "Apple", 130, 200, "Technology", "NASDAQ");
             p.getHoldingByName("AAPL").getStock().setCurrentPrice(230.0);
-            p.buyNewStock("TSLA", "Nvdia", 150.0, 100, "Technology", "NASDAQ");
+            p.buyNewStock("TSLA", "Tesla", 150.0, 100, "Technology", "NASDAQ");
             p.getHoldingByName("TSLA").getStock().setCurrentPrice(400);
 
-            JsonWriter writer = new JsonWriter ("./data/testWriterGeneralPortfolio");
+            JsonWriter writer = new JsonWriter("./data/testWriterGeneralPortfolio.json");
             writer.open();
             writer.write(p);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterGeneralPortfolio");
+            JsonReader reader = new JsonReader("./data/testWriterGeneralPortfolio.json");
             p = reader.read();
 
             assertEquals(2, p.getHoldings().size());
             Holding aapl = p.getHoldingByName("AAPL");
             Holding tsla = p.getHoldingByName("TSLA");
+            assertNotNull(aapl);
+            assertNotNull(tsla);
             checkHolding("AAPL", "Apple", "NASDAQ", "Technology", 230.0, 130, 200, aapl);
             checkHolding("TSLA", "Tesla", "NASDAQ", "Technology", 400, 150, 100, tsla);
         } catch (IOException e) {

@@ -77,7 +77,7 @@ public class Holding implements Writable {
     // negative or positive)
     public double percentReturn(double recentPrice, double avgCost) {
         double unrealizedPL = unrealizedPL(recentPrice, avgCost);
-        double percentReturn = (unrealizedPL / (this.avgCost * this.shares))*100;
+        double percentReturn = ((unrealizedPL / (this.avgCost * this.shares)) * 100);
         return percentReturn;
     }
 
@@ -92,7 +92,7 @@ public class Holding implements Writable {
         json.put("avgCost", getAvgCost());
         json.put("shares", getShares());
 
-        return new JSONObject(); //stub
+        return json; //stub
     }
 
 }

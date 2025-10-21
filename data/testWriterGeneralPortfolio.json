@@ -1,0 +1,20 @@
+{"Current Holdings": [
+    {
+        "shares": 200,
+        "ticker": "AAPL",
+        "name": "Apple",
+        "currentPrice": 230,
+        "exchange": "NASDAQ",
+        "avgCost": 130,
+        "sector": "Technology"
+    },
+    {
+        "shares": 100,
+        "ticker": "TSLA",
+        "name": "Tesla",
+        "currentPrice": 400,
+        "exchange": "NASDAQ",
+        "avgCost": 150,
+        "sector": "Technology"
+    }
+]}

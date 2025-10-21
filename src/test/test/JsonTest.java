@@ -11,7 +11,7 @@ import model.Holding;
 @ExcludeFromJacocoGeneratedReport
 public class JsonTest {
     protected void checkHolding(String ticker, String name, String exchange, 
-    String sector, double currentPrice, double avgCost, int shares, Holding h) {
+                                String sector, double currentPrice, double avgCost, int shares, Holding h) {
         assertNotNull(h);
         assertEquals(ticker, h.getStock().getTicker());
         assertEquals(name, h.getStock().getName());

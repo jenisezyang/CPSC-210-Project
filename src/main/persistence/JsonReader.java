@@ -52,7 +52,7 @@ public class JsonReader {
     //MODIFIES: p 
     //EFFECTS: parses holdings from JSON object and adds to portfolio 
     private void addHoldings(Portfolio p, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("holdings");
+        JSONArray jsonArray = jsonObject.getJSONArray("Current Holdings");
         for (Object json : jsonArray) {
             JSONObject nextHolding = (JSONObject) json;
             addHolding(p, nextHolding);
@@ -70,7 +70,7 @@ public class JsonReader {
         double avgCost = jsonObject.getDouble("avgCost");
         int shares = jsonObject.getInt("shares");
 
-        p.buyNewStock(ticker, name, currentPrice, shares, sector, exchange);
+        p.buyNewStock(ticker, name, avgCost, shares, sector, exchange);
 
         Holding h = p.getHoldingByName(ticker);
         if (h != null) {

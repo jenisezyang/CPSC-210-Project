@@ -49,7 +49,7 @@ public class TestPortfolio {
         testPortfolio.buy("NVDA", 200, 10);
         Holding h = testPortfolio.getHoldingByName("NVDA");
         assertEquals(20, h.getShares());
-        assertEquals((200*10 + 180*10)/h.getShares(), h.getAvgCost());
+        assertEquals((200 * 10 + 180 * 10) / h.getShares(), h.getAvgCost());
     }
 
     @Test

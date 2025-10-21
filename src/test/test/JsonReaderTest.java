@@ -1,11 +1,10 @@
 package test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
 
 import java.io.IOException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Holding;
@@ -19,18 +18,18 @@ import persistence.JsonReader;
 public class JsonReaderTest extends JsonTest {
 
     @Test
-    void testReaderNonExistentFile() {
+    public void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
             Portfolio p = reader.read();
             fail("IOException expected");
         } catch (IOException e) {
-            //pass, file detected as expected
+            // pass, file detected as expected
         }
     }
 
     @Test
-    void testReaderEmptyPortfolio() {
+    public void testReaderEmptyPortfolio() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyPortfolio.json");
         try {
             Portfolio p = reader.read();
@@ -41,7 +40,7 @@ public class JsonReaderTest extends JsonTest {
     }
 
     @Test
-    void testReaderGeneralPortfolio() {
+    public void testReaderGeneralPortfolio() {
         JsonReader reader = new JsonReader("./data/testReaderGeneralPortfolio.json");
         try {
             Portfolio p = reader.read();

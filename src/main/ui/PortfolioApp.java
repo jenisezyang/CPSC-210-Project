@@ -63,26 +63,20 @@ public class PortfolioApp {
         switch (input) {
             case "b":
                 buyExistingOnly();
-                break;
             case "nb":
                 newBuyOnly();
-                break;
             case "s":
                 sellExistingOnly();
-                break;
             case "v":
                 viewHoldings();
-                break;
             case "t":
                 revealTopMover();
-                break;
-            case "save": 
+            case "save":
                 savePortfolio();
-            case "load": 
+            case "load":
                 loadPortfolio();
             case "q":
                 System.out.println("Returning to the menu...");
-                break;
         }
         printDivider();
 
