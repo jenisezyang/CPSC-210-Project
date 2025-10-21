@@ -15,7 +15,7 @@ import model.Portfolio;
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
-//Represents a reader that can read the portfolio from JSON data saved in file
+//Represents a reader that can read the portfolio from the JSON data saved in file
 public class JsonReader {
     private String source;
 
