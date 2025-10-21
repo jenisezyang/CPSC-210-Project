@@ -1,0 +1,20 @@
+{"Current Holdings": [
+    {
+        "ticker": "MSFT", 
+        "name": "Microsoft",
+        "sector": "Technology", 
+        "exchange": "NASDAQ", 
+        "currentPrice": 330.0, 
+        "avgCost": 200.0,
+        "shares": 200
+    }, 
+    {
+        "ticker": "NVDA", 
+        "name": "Nvdia", 
+        "sector": "Technology",
+        "exchange": "NASDAQ", 
+        "currentPrice": 190.0,
+        "avgCost": 70.0,
+        "shares": 100
+    }]
+}
