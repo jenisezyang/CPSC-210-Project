@@ -1,9 +1,8 @@
 package model;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistance.Writable;
+import persistence.Writable;
 
 public class Holding implements Writable {
     private final Stock stock;

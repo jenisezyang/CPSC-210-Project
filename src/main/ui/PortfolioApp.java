@@ -188,7 +188,7 @@ public class PortfolioApp {
     }
 
     private void savePortfolio() {
-        persistance.JsonWriter writer = new persistance.JsonWriter(DATA_PATH);
+        persistence.JsonWriter writer = new persistence.JsonWriter(DATA_PATH);
         try {
             writer.open();
             writer.write(this.portfolio);
@@ -200,7 +200,7 @@ public class PortfolioApp {
     }
 
     private void loadPortfolio() {
-        persistance.JsonReader reader = new persistance.JsonReader(DATA_PATH);
+        persistence.JsonReader reader = new persistence.JsonReader(DATA_PATH);
         try {
             this.portfolio = reader.read();
             System.out.println("Loaded in from " + DATA_PATH);

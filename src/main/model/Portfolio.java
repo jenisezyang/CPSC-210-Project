@@ -6,7 +6,7 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistance.Writable;
+import persistence.Writable;
 
 public class Portfolio implements Writable {
     private List<Holding> holdings;

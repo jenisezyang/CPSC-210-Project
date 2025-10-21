@@ -1,26 +1,26 @@
-package persistance;
+package test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
 import java.io.IOException;
 
-import javax.sound.sampled.Port;
-
 import org.junit.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Holding;
 import model.Portfolio;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
 @ExcludeFromJacocoGeneratedReport
-class JsonWriterTest extends JsonTest {
+public class JsonWriterTest extends JsonTest {
 
     @Test
-    void testWriterInvalidFile() {
+    public void testWriterInvalidFile() {
         try {
             JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
             writer.open();
@@ -31,7 +31,7 @@ class JsonWriterTest extends JsonTest {
     }
 
     @Test
-    void testWriterEmptyPortfolio() {
+    public void testWriterEmptyPortfolio() {
         try {
             Portfolio p = new Portfolio();
             JsonWriter writer = new JsonWriter("./data/testWriterEmptyPortfolio");
@@ -48,7 +48,7 @@ class JsonWriterTest extends JsonTest {
     }
 
     @Test
-    void testWriterGeneralPortfolio() {
+    public void testWriterGeneralPortfolio() {
         try {
             Portfolio p = new Portfolio();
             p.buyNewStock("AAPL", "Apple", 130, 200, "Technology", "NASDAQ");
