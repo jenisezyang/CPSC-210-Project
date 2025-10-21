@@ -1,0 +1,9 @@
+{"Current Holdings": [{
+    "shares": 192,
+    "ticker": "NVDA",
+    "name": "Nvdia",
+    "currentPrice": 1000,
+    "exchange": "NASDAQ",
+    "avgCost": 75,
+    "sector": "Technology"
+}]}
