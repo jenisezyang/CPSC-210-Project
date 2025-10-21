@@ -94,7 +94,12 @@ public class Portfolio implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("Current Holdings", new JSONArray()); //stub, flesh out after tests
+        JSONArray jsonArray = new JSONArray();
+
+        for (Holding h : getHoldings()) {
+            jsonArray.put(h.toJson());
+        }
+        json.put("Current Holdings", jsonArray);
         return json;
     }
 }

@@ -84,6 +84,15 @@ public class Holding implements Writable {
 
     @Override
     public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("ticker", stock.getTicker());
+        json.put("name", stock.getName());
+        json.put("exchange", stock.getExchange());
+        json.put("sector", stock.getSector());
+        json.put("currentPrice", stock.getCurrentPrice());
+        json.put("avgCost", getAvgCost());
+        json.put("shares", getShares());
+
         return new JSONObject(); //stub
     }
 
