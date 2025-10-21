@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistance.Writable;
@@ -89,9 +90,11 @@ public class Portfolio implements Writable {
         return topMover;
     }
 
+
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject json = new JSONObject();
+        json.put("Current Holdings", new JSONArray()); //stub, flesh out after tests
+        return json;
     }
 }

@@ -1,10 +1,11 @@
 package model;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistance.Writable;
 
-public class Holding implements Writable{
+public class Holding implements Writable {
     private final Stock stock;
     private int shares;
     private double avgCost;
@@ -83,8 +84,7 @@ public class Holding implements Writable{
 
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        return new JSONObject(); //stub
     }
 
 }
