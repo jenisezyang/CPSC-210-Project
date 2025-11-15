@@ -4,6 +4,9 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
 public class Holding implements Writable {
     private final Stock stock;
     private int shares;

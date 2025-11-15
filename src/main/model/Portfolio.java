@@ -8,6 +8,9 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
 public class Portfolio implements Writable {
     private List<Holding> holdings;
 

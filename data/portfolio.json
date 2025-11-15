@@ -1,9 +1,9 @@
 {"Current Holdings": [{
-    "shares": 192,
-    "ticker": "NVDA",
-    "name": "Nvdia",
-    "currentPrice": 1000,
-    "exchange": "NASDAQ",
-    "avgCost": 75,
-    "sector": "Technology"
+    "shares": 90,
+    "ticker": "meta",
+    "name": "meta",
+    "currentPrice": 900,
+    "exchange": "nasdaq",
+    "avgCost": 410.3448275862069,
+    "sector": "tech"
 }]}
