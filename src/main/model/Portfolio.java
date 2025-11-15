@@ -30,7 +30,7 @@ public class Portfolio implements Writable {
     // EFFECTS: opens a new holding position in the Portfolio
     public void buyNewStock(String ticker, String name, double price, int shares, String sector, String exchange) {
         ticker = ticker.trim();
-        name = ticker.trim();
+        name = name.trim();
         Stock newStock = new Stock(ticker, name, price, exchange, sector);
         Holding newHolding = new Holding(newStock, price, shares);
         holdings.add(newHolding);
@@ -46,7 +46,7 @@ public class Portfolio implements Writable {
         holding.getStock().setCurrentPrice(price);
     }
 
-    // EFFECTS: takes in a ticker name and returns the holding
+    // EFFECTS: takes in a ticker and returns the holding
     public Holding getHoldingByName(String ticker) {
         if (ticker == null) {
             return null;
