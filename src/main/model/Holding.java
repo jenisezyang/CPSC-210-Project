@@ -1,5 +1,8 @@
 package model;
 
+// Represents a collection of a particular stock with the quantity 
+// of shares purchased, as well as their average cost
+
 import org.json.JSONObject;
 
 import persistence.Writable;

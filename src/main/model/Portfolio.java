@@ -1,5 +1,7 @@
 package model;
 
+// Represents a collection of holdings
+
 import java.util.ArrayList;
 import java.util.List;
 
