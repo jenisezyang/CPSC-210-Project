@@ -4,24 +4,34 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
-import javax.swing.AbstractAction;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JList;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Holding;
 import model.Portfolio;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+@ExcludeFromJacocoGeneratedReport
 public class PortfolioAppUI extends JFrame {
 
     private static final int WIDTH = 800;
     private static final int HEIGHT = 600;
+
+    private static final String DATA_PATH = "./data/portfolio.json";
 
     private Portfolio portfolio;
 
@@ -37,11 +47,83 @@ public class PortfolioAppUI extends JFrame {
 
         portfolio = new Portfolio();
 
+        addMenuBar();
         addHoldingsPanel();
         addButtonPanel();
 
         setLocationRelativeTo(null);
         setVisible(true);
+    }
+
+    private void addMenuBar() {
+        JMenuBar menuBar = new JMenuBar();
+        JMenu fileMenu = new JMenu("File");
+
+        JMenuItem saveItem = new JMenuItem("Save Portfolio");
+        JMenuItem loadItem = new JMenuItem("Load Portfolio");
+
+        fileMenu.add(saveItem);
+        fileMenu.add(loadItem);
+
+        menuBar.add(fileMenu);
+        setJMenuBar(menuBar);
+
+        saveItem.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                savePortfolio();
+            }
+
+            private void savePortfolio() {
+                JsonWriter writer = new JsonWriter(DATA_PATH);
+
+                try {
+                    writer.open();
+                    writer.write(portfolio);
+                    writer.close();
+
+                    JOptionPane.showMessageDialog(
+                        PortfolioAppUI.this,
+                        "Saved portfolio to " + DATA_PATH,
+                        "Saved Successful",
+                        JOptionPane.INFORMATION_MESSAGE);
+                } catch (FileNotFoundException e) {
+                    JOptionPane.showMessageDialog(
+                        PortfolioAppUI.this,
+                        "Could not open " + DATA_PATH + " for writing.",
+                        "Save Error",
+                        JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+
+        loadItem.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                loadPortfolio();
+            }
+
+            private void loadPortfolio() {
+                JsonReader reader = new JsonReader(DATA_PATH);
+
+                try {
+                    portfolio = reader.read();
+                    refreshHoldingsList();
+
+                    JOptionPane.showMessageDialog(
+                        PortfolioAppUI.this,
+                        "Loaded portfolio from " + DATA_PATH,
+                        "Load Successful",
+                        JOptionPane.INFORMATION_MESSAGE);
+                } catch (IOException e) {
+                    JOptionPane.showMessageDialog(
+                        PortfolioAppUI.this,
+                        "Could not read from " + DATA_PATH + ".",
+                        "Load Error",
+                        JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
     }
 
     private void addHoldingsPanel() {
@@ -113,32 +195,48 @@ public class PortfolioAppUI extends JFrame {
         });
     }
 
+    // MODIFIES: this, portfolio
+    // EFFECTS:
     private void handleAddNewHolding() {
 
         String ticker = askForString("Enter ticker symbol:");
-        if (ticker == null) {return;}
+        if (ticker == null) {
+            return;
+        }
 
         String name = askForString("Enter name of stock:");
-        if (name == null) {return;}
+        if (name == null) {
+            return;
+        }
 
         String sector = askForString("Enter sector of the stock:");
-        if (sector == null) {return;}
+        if (sector == null) {
+            return;
+        }
 
         String exchange = askForString("Enter exchange stock is traded on:");
-        if (exchange == null) {return;}
+        if (exchange == null) {
+            return;
+        }
 
-            int qty = askForInt("Enter number of shares purchased:");
-            if (qty < 0) {return;}
+        int qty = askForInt("Enter number of shares purchased:");
+        if (qty < 0) {
+            return;
+        }
 
-            double price = askForDouble("Enter purchase price of each share:");
-            if (price < 0) {return;}
+        double price = askForDouble("Enter purchase price of each share:");
+        if (price < 0) {
+            return;
+        }
 
-            portfolio.buyNewStock(ticker, name, price, qty, sector, exchange);
+        portfolio.buyNewStock(ticker, name, price, qty, sector, exchange);
 
-            refreshHoldingsList();
+        refreshHoldingsList();
 
-        } 
+    }
 
+    // MODIFIES: this
+    // EFFECTS:
     private void showTopMover() {
         if (portfolio.getHoldings().isEmpty()) {
             JOptionPane.showMessageDialog(
@@ -162,9 +260,8 @@ public class PortfolioAppUI extends JFrame {
         return JOptionPane.showInputDialog(this, message);
     }
 
-
-    //EFFECTS: shows an input dialog and returns an integer
-    //         or -1 if input is invalid or action was cancelled
+    // EFFECTS: shows an input dialog and returns an integer
+    // or -1 if input is invalid or action was cancelled
     private int askForInt(String message) {
         String input = JOptionPane.showInputDialog(this, message);
 
@@ -182,8 +279,8 @@ public class PortfolioAppUI extends JFrame {
         }
     }
 
-    //EFFECTS: shows an input dialog and returns a double
-    //         or -1 if input is invalid or action was cancelled
+    // EFFECTS: shows an input dialog and returns a double
+    // or -1 if input is invalid or action was cancelled
     private double askForDouble(String message) {
         String input = JOptionPane.showInputDialog(this, message);
 
