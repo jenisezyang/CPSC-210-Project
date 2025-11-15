@@ -11,10 +11,10 @@ public class Stock {
     private String sector;
 
     public Stock(String ticker, String name, double currentPrice, String exchange, String sector) {
-        this.ticker = ticker;
-        this.name = name;
+        this.ticker = ticker.trim();
+        this.name = name.trim();
         this.currentPrice = currentPrice;
-        this.exchange = exchange;
+        this.exchange = exchange.trim();
         this.sector = sector;
     }
 
