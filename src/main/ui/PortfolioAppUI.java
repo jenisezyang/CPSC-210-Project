@@ -8,8 +8,10 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javax.swing.DefaultListModel;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -50,6 +52,7 @@ public class PortfolioAppUI extends JFrame {
         addMenuBar();
         addHoldingsPanel();
         addButtonPanel();
+        addVisualPage();
 
         setLocationRelativeTo(null);
         setVisible(true);
@@ -83,16 +86,16 @@ public class PortfolioAppUI extends JFrame {
                     writer.close();
 
                     JOptionPane.showMessageDialog(
-                        PortfolioAppUI.this,
-                        "Saved portfolio to " + DATA_PATH,
-                        "Saved Successful",
-                        JOptionPane.INFORMATION_MESSAGE);
+                            PortfolioAppUI.this,
+                            "Saved portfolio to " + DATA_PATH,
+                            "Saved Successful",
+                            JOptionPane.INFORMATION_MESSAGE);
                 } catch (FileNotFoundException e) {
                     JOptionPane.showMessageDialog(
-                        PortfolioAppUI.this,
-                        "Could not open " + DATA_PATH + " for writing.",
-                        "Save Error",
-                        JOptionPane.ERROR_MESSAGE);
+                            PortfolioAppUI.this,
+                            "Could not open " + DATA_PATH + " for writing.",
+                            "Save Error",
+                            JOptionPane.ERROR_MESSAGE);
                 }
             }
         });
@@ -111,16 +114,16 @@ public class PortfolioAppUI extends JFrame {
                     refreshHoldingsList();
 
                     JOptionPane.showMessageDialog(
-                        PortfolioAppUI.this,
-                        "Loaded portfolio from " + DATA_PATH,
-                        "Load Successful",
-                        JOptionPane.INFORMATION_MESSAGE);
+                            PortfolioAppUI.this,
+                            "Loaded portfolio from " + DATA_PATH,
+                            "Load Successful",
+                            JOptionPane.INFORMATION_MESSAGE);
                 } catch (IOException e) {
                     JOptionPane.showMessageDialog(
-                        PortfolioAppUI.this,
-                        "Could not read from " + DATA_PATH + ".",
-                        "Load Error",
-                        JOptionPane.ERROR_MESSAGE);
+                            PortfolioAppUI.this,
+                            "Could not read from " + DATA_PATH + ".",
+                            "Load Error",
+                            JOptionPane.ERROR_MESSAGE);
                 }
             }
         });
@@ -164,6 +167,7 @@ public class PortfolioAppUI extends JFrame {
         buttonPanel.setLayout(new GridLayout(1, 3));
 
         JButton addButton = new JButton("Add New Holding");
+        JButton buyExistingButton = new JButton("Buy Existing Holding");
         JButton topMoverButton = new JButton("Show Top Mover");
         JButton showAllButton = new JButton("Show All Holdings");
 
@@ -178,6 +182,14 @@ public class PortfolioAppUI extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 handleAddNewHolding();
             }
+        });
+
+        buyExistingButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                handleBuyExistingHolding();
+            }
+
         });
 
         topMoverButton.addActionListener(new ActionListener() {
@@ -251,6 +263,45 @@ public class PortfolioAppUI extends JFrame {
 
         holdingsListModel.clear();
         holdingsListModel.addElement(formatHolding(top));
+    }
+
+    private void handleBuyExistingHolding() {
+        String ticker = askForString("Enter ticker of existing holding");
+        if (ticker == null) {
+            return;
+        }
+
+        ticker = ticker.trim();
+        Holding h = portfolio.getHoldingByName(ticker);
+
+        if (h == null) {
+            JOptionPane.showMessageDialog(
+                    PortfolioAppUI.this,
+                    "No holding found within ticker " + ticker,
+                    "Holding Not Found",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int qty = askForInt("Enter number of shares purchased");
+        if (qty < 0) {return;}
+
+        double price = askForDouble("Enter price that shares were purchased");
+        if (price < 0) {return;}
+
+        portfolio.buy(ticker, price, qty);
+        refreshHoldingsList();
+    }
+
+    private void addVisualPage() {
+        JPanel visualPanel = new JPanel();
+
+        ImageIcon icon = new ImageIcon("./data/portfolio.png");
+        JLabel imageLabel = new JLabel(icon);
+
+        visualPanel.add(imageLabel);
+
+        add(visualPanel, BorderLayout.EAST);
     }
 
     // EFFECTS: shows an input dialog with the given message and returns the user's
