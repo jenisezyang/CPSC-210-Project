@@ -114,105 +114,30 @@ public class PortfolioAppUI extends JFrame {
     }
 
     private void handleAddNewHolding() {
-        try {
-            String ticker = JOptionPane.showInputDialog(
-                    this,
-                    "Enter ticker symbol:",
-                    "New Holding",
-                    JOptionPane.QUESTION_MESSAGE);
-            if (ticker == null) {
-                return;
-            }
 
-            if (ticker.isEmpty()) {
-                return;
-            }
+        String ticker = askForString("Enter ticker symbol:");
+        if (ticker == null) {return;}
 
-            String name = JOptionPane.showInputDialog(
-                    this,
-                    "Enter company name:",
-                    "New Holding",
-                    JOptionPane.QUESTION_MESSAGE);
+        String name = askForString("Enter name of stock:");
+        if (name == null) {return;}
 
-            if (name == null) {
-                return;
-            }
+        String sector = askForString("Enter sector of the stock:");
+        if (sector == null) {return;}
 
-            if (name.isEmpty()) {
-                return;
-            }
+        String exchange = askForString("Enter exchange stock is traded on:");
+        if (exchange == null) {return;}
 
-            String sector = JOptionPane.showInputDialog(
-                    this,
-                    "Enter sector name:",
-                    "New Holding",
-                    JOptionPane.QUESTION_MESSAGE);
+            int qty = askForInt("Enter number of shares purchased:");
+            if (qty < 0) {return;}
 
-            if (sector == null) {
-                return;
-            }
-
-            if (sector.isEmpty()) {
-                return;
-            }
-
-            String exchange = JOptionPane.showInputDialog(
-                    this,
-                    "Enter exchange stock trades on (ex: NASDAQ)",
-                    "New Holding",
-                    JOptionPane.QUESTION_MESSAGE);
-
-            if (exchange == null) {
-                return;
-            }
-
-            if (exchange.isEmpty()) {
-                return;
-            }
-
-            String qtyStr = JOptionPane.showInputDialog(
-                    this,
-                    "Enter number of shares purchased",
-                    "New Holding",
-                    JOptionPane.QUESTION_MESSAGE);
-
-            if (qtyStr == null) {
-                return;
-            }
-
-            if (qtyStr.isEmpty()) {
-                return;
-            }
-
-            int qty = Integer.parseInt(qtyStr);
-
-            String priceStr = JOptionPane.showInputDialog(
-                    this,
-                    "Enter purchase price per share",
-                    "New Holding",
-                    JOptionPane.QUESTION_MESSAGE);
-
-            if (priceStr == null) {
-                return;
-            }
-
-            if (priceStr.isEmpty()) {
-                return;
-            }
-
-            double price = Double.parseDouble(priceStr);
+            double price = askForDouble("Enter purchase price of each share:");
+            if (price < 0) {return;}
 
             portfolio.buyNewStock(ticker, name, price, qty, sector, exchange);
 
             refreshHoldingsList();
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Please enter valid numbers for share quantity and price",
-                    "Input Error",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }
+
+        } 
 
     private void showTopMover() {
         if (portfolio.getHoldings().isEmpty()) {
@@ -228,6 +153,57 @@ public class PortfolioAppUI extends JFrame {
 
         holdingsListModel.clear();
         holdingsListModel.addElement(formatHolding(top));
+    }
+
+    // EFFECTS: shows an input dialog with the given message and returns the user's
+    // input,
+    // or null if the user cancels
+    private String askForString(String message) {
+        return JOptionPane.showInputDialog(this, message);
+    }
+
+
+    //EFFECTS: shows an input dialog and returns an integer
+    //         or -1 if input is invalid or action was cancelled
+    private int askForInt(String message) {
+        String input = JOptionPane.showInputDialog(this, message);
+
+        if (input == null) {
+            return -1;
+        }
+
+        input = input.trim();
+
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Invalid number.", "Error", JOptionPane.ERROR_MESSAGE);
+            return -1;
+        }
+    }
+
+    //EFFECTS: shows an input dialog and returns a double
+    //         or -1 if input is invalid or action was cancelled
+    private double askForDouble(String message) {
+        String input = JOptionPane.showInputDialog(this, message);
+
+        if (input == null) {
+            return -1;
+        }
+
+        input = input.trim();
+
+        try {
+            return Double.parseDouble(input);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter a vaid number",
+                    "Invalid Input",
+                    JOptionPane.ERROR_MESSAGE);
+
+            return -1;
+        }
     }
 
     public static void main(String[] args) {
