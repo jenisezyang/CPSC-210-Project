@@ -172,6 +172,7 @@ public class PortfolioAppUI extends JFrame {
         JButton showAllButton = new JButton("Show All Holdings");
 
         buttonPanel.add(addButton);
+        buttonPanel.add(buyExistingButton);
         buttonPanel.add(topMoverButton);
         buttonPanel.add(showAllButton);
 
