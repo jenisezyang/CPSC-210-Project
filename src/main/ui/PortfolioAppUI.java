@@ -1,12 +1,14 @@
 package ui;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import javax.swing.Box;
 import javax.swing.DefaultListModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -52,7 +54,6 @@ public class PortfolioAppUI extends JFrame {
         addMenuBar();
         addHoldingsPanel();
         addButtonPanel();
-        addVisualPage();
 
         setLocationRelativeTo(null);
         setVisible(true);
@@ -60,7 +61,8 @@ public class PortfolioAppUI extends JFrame {
 
     private void addMenuBar() {
         JMenuBar menuBar = new JMenuBar();
-        JMenu fileMenu = new JMenu("File");
+        menuBar.setPreferredSize(new java.awt.Dimension(WIDTH, 40));
+        JMenu fileMenu = new JMenu("My Portfolio");
 
         JMenuItem saveItem = new JMenuItem("Save Portfolio");
         JMenuItem loadItem = new JMenuItem("Load Portfolio");
@@ -68,7 +70,10 @@ public class PortfolioAppUI extends JFrame {
         fileMenu.add(saveItem);
         fileMenu.add(loadItem);
 
+        menuBar.add(Box.createHorizontalGlue());
         menuBar.add(fileMenu);
+        menuBar.add(Box.createHorizontalGlue());
+
         setJMenuBar(menuBar);
 
         saveItem.addActionListener(new ActionListener() {
@@ -134,7 +139,20 @@ public class PortfolioAppUI extends JFrame {
         holdingsList = new JList<>(holdingsListModel);
 
         JScrollPane scrollPane = new JScrollPane(holdingsList);
-        add(scrollPane, BorderLayout.CENTER);
+
+        JPanel centerPanel = new JPanel(new BorderLayout());
+
+        centerPanel.add(scrollPane, BorderLayout.CENTER);
+
+        ImageIcon pic = new ImageIcon("./data/landing.jpg");
+        JLabel imageLabel = new JLabel(pic);
+        JPanel imagePanel = new JPanel();
+        imagePanel.setLayout(new java.awt.GridBagLayout());
+        imagePanel.add(imageLabel);
+
+        centerPanel.add(imagePanel,BorderLayout.EAST);
+
+        add(centerPanel, BorderLayout.CENTER);
         refreshHoldingsList();
     }
 
@@ -164,7 +182,10 @@ public class PortfolioAppUI extends JFrame {
 
     private void addButtonPanel() {
         JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new GridLayout(1, 3));
+        buttonPanel.setBackground(new Color(0, 36, 90));
+        buttonPanel.setOpaque(true);
+        buttonPanel.setPreferredSize(new java.awt.Dimension(WIDTH, 70)); 
+        buttonPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 20, 15));
 
         JButton addButton = new JButton("Add New Holding");
         JButton buyExistingButton = new JButton("Buy Existing Holding");
@@ -206,6 +227,12 @@ public class PortfolioAppUI extends JFrame {
                 refreshHoldingsList();
             }
         });
+
+        addButton.setForeground(Color.BLACK);
+        buyExistingButton.setForeground(Color.BLACK);
+        topMoverButton.setForeground(Color.BLACK);
+        showAllButton.setForeground(Color.BLACK);
+
     }
 
     // MODIFIES: this, portfolio
@@ -294,22 +321,20 @@ public class PortfolioAppUI extends JFrame {
         refreshHoldingsList();
     }
 
-    private void addVisualPage() {
-        JPanel visualPanel = new JPanel();
-
-        ImageIcon icon = new ImageIcon("./data/portfolio.png");
-        JLabel imageLabel = new JLabel(icon);
-
-        visualPanel.add(imageLabel);
-
-        add(visualPanel, BorderLayout.EAST);
-    }
-
     // EFFECTS: shows an input dialog with the given message and returns the user's
-    // input,
-    // or null if the user cancels
+    // input or null if the user cancels
     private String askForString(String message) {
-        return JOptionPane.showInputDialog(this, message);
+        ImageIcon icon = new ImageIcon("./data/questionicon.jpg"); 
+
+        return (String) JOptionPane.showInputDialog(
+            this,
+            message,
+            "Input",
+            JOptionPane.QUESTION_MESSAGE,
+            icon,
+            null,
+            null
+        );
     }
 
     // EFFECTS: shows an input dialog and returns an integer
