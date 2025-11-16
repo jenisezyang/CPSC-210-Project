@@ -2,7 +2,6 @@ package ui;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
@@ -142,15 +141,18 @@ public class PortfolioAppUI extends JFrame {
 
         JPanel centerPanel = new JPanel(new BorderLayout());
 
-        centerPanel.add(scrollPane, BorderLayout.CENTER);
+        centerPanel.add(scrollPane, BorderLayout.WEST);
 
         ImageIcon pic = new ImageIcon("./data/landing.jpg");
         JLabel imageLabel = new JLabel(pic);
-        JPanel imagePanel = new JPanel();
-        imagePanel.setLayout(new java.awt.GridBagLayout());
-        imagePanel.add(imageLabel);
 
-        centerPanel.add(imagePanel,BorderLayout.EAST);
+        imageLabel.setHorizontalAlignment(JLabel.CENTER);
+        imageLabel.setVerticalAlignment(JLabel.CENTER);
+
+        JPanel imagePanel = new JPanel(new BorderLayout());
+        imagePanel.add(imageLabel, BorderLayout.CENTER);
+
+        centerPanel.add(imagePanel,BorderLayout.CENTER);
 
         add(centerPanel, BorderLayout.CENTER);
         refreshHoldingsList();
