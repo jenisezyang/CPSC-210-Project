@@ -28,3 +28,11 @@ I'm aiming to pursue a career within finance and computer science and I've also 
 - As a user, I want to be able to identify the top positive or negative movers so I can view the top performers. 
 - As a user, I want to be able to save my portfolio to file (if I so choose). 
 - As a user, I want to be able to load my portfolio from pile (if I so choose).
+
+## Instructions for End User
+- You can view the holdings that have been added to the portfolio by clicking the "Show All Holdings" button
+- You can add a new holding by clicking the "Add New Holding" button and filling in the required fields
+- You can view the top mover in your portfolio by clicking the "Show Top Mover" button
+- You can locate my visual component by running PortfolioAppUI and seeing the splash screen
+- You can save the state of my application by clicking the "Save" button
+- YOu can load the state of my application by clicking the "Load button
