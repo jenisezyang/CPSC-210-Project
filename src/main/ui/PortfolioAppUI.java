@@ -2,6 +2,8 @@ package ui;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
@@ -37,6 +39,9 @@ public class PortfolioAppUI extends JFrame {
     private static final String DATA_PATH = "./data/portfolio.json";
 
     private Portfolio portfolio;
+    private static final Font MENU_FONT = new Font("Avenir", Font.BOLD, 16);
+    private static final Font LIST_FONT = new Font("Menlo", Font.PLAIN, 13);
+    private static final Font BUTTON_FONT = new Font("Helvetica Neue", Font.BOLD, 14);
 
     private DefaultListModel<String> holdingsListModel;
     private JList<String> holdingsList;
@@ -65,13 +70,18 @@ public class PortfolioAppUI extends JFrame {
         menuBar.setBackground(new Color(0, 36, 90));
         menuBar.setOpaque(true);
         menuBar.setPreferredSize(new java.awt.Dimension(WIDTH, 40));
+
         JMenu fileMenu = new JMenu("My Portfolio");
         fileMenu.setForeground(Color.WHITE);
         fileMenu.setBackground(new Color(0, 36, 90));
         fileMenu.setOpaque(true);
+        fileMenu.setFont(MENU_FONT);
 
         JMenuItem saveItem = new JMenuItem("Save Portfolio");
         JMenuItem loadItem = new JMenuItem("Load Portfolio");
+
+        saveItem.setFont(MENU_FONT);
+        loadItem.setFont(MENU_FONT);
 
         fileMenu.add(saveItem);
         fileMenu.add(loadItem);
@@ -144,6 +154,8 @@ public class PortfolioAppUI extends JFrame {
         holdingsListModel = new DefaultListModel<>();
         holdingsList = new JList<>(holdingsListModel);
 
+        holdingsList.setFont(LIST_FONT);
+
         JScrollPane scrollPane = new JScrollPane(holdingsList);
 
         JPanel centerPanel = new JPanel(new BorderLayout());
@@ -191,6 +203,16 @@ public class PortfolioAppUI extends JFrame {
         JButton buyExistingButton = new JButton("Buy Existing Holding");
         JButton topMoverButton = new JButton("Show Top Mover");
         JButton showAllButton = new JButton("Show All Holdings");
+
+        addButton.setPreferredSize(new Dimension(180, 40));
+        buyExistingButton.setPreferredSize(new Dimension(180, 40));
+        topMoverButton.setPreferredSize(new Dimension(180, 40));
+        showAllButton.setPreferredSize(new Dimension(180, 40));
+
+        addButton.setFont(BUTTON_FONT);
+        buyExistingButton.setFont(BUTTON_FONT);
+        topMoverButton.setFont(BUTTON_FONT);
+        showAllButton.setFont(BUTTON_FONT);
 
         buttonPanel.add(addButton);
         buttonPanel.add(buyExistingButton);
