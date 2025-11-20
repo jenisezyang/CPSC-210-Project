@@ -42,6 +42,8 @@ public class PortfolioAppUI extends JFrame {
     private JList<String> holdingsList;
 
     public PortfolioAppUI() {
+        showSplashScreen();
+
         setTitle("Stock Portfolio Tracker");
         setSize(WIDTH, HEIGHT);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -60,8 +62,13 @@ public class PortfolioAppUI extends JFrame {
 
     private void addMenuBar() {
         JMenuBar menuBar = new JMenuBar();
+        menuBar.setBackground(new Color(0, 36, 90));
+        menuBar.setOpaque(true);
         menuBar.setPreferredSize(new java.awt.Dimension(WIDTH, 40));
         JMenu fileMenu = new JMenu("My Portfolio");
+        fileMenu.setForeground(Color.WHITE);
+        fileMenu.setBackground(new Color(0, 36, 90));
+        fileMenu.setOpaque(true);
 
         JMenuItem saveItem = new JMenuItem("Save Portfolio");
         JMenuItem loadItem = new JMenuItem("Load Portfolio");
@@ -143,16 +150,7 @@ public class PortfolioAppUI extends JFrame {
 
         centerPanel.add(scrollPane, BorderLayout.WEST);
 
-        ImageIcon pic = new ImageIcon("./data/landing.jpg");
-        JLabel imageLabel = new JLabel(pic);
-
-        imageLabel.setHorizontalAlignment(JLabel.CENTER);
-        imageLabel.setVerticalAlignment(JLabel.CENTER);
-
-        JPanel imagePanel = new JPanel(new BorderLayout());
-        imagePanel.add(imageLabel, BorderLayout.CENTER);
-
-        centerPanel.add(imagePanel,BorderLayout.CENTER);
+        centerPanel.add(new JPanel(), BorderLayout.CENTER);
 
         add(centerPanel, BorderLayout.CENTER);
         refreshHoldingsList();
@@ -331,7 +329,7 @@ public class PortfolioAppUI extends JFrame {
         return (String) JOptionPane.showInputDialog(
             this,
             message,
-            "Input",
+            "Buy Stock",
             JOptionPane.QUESTION_MESSAGE,
             icon,
             null,
@@ -382,7 +380,14 @@ public class PortfolioAppUI extends JFrame {
         }
     }
 
-    public static void main(String[] args) {
-        new PortfolioAppUI();
+    private void showSplashScreen() {
+        ImageIcon splash = new ImageIcon("./data/stock.png");
+        JLabel splashLabel = new JLabel(splash);
+
+        JOptionPane.showMessageDialog(
+            null,
+            splashLabel,
+            "Welcome to your Stock Portfolio Tracker!",
+            JOptionPane.PLAIN_MESSAGE);
     }
 }
