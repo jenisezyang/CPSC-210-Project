@@ -158,13 +158,8 @@ public class PortfolioAppUI extends JFrame {
 
         JScrollPane scrollPane = new JScrollPane(holdingsList);
 
-        JPanel centerPanel = new JPanel(new BorderLayout());
+        add(scrollPane, BorderLayout.CENTER);
 
-        centerPanel.add(scrollPane, BorderLayout.WEST);
-
-        centerPanel.add(new JPanel(), BorderLayout.CENTER);
-
-        add(centerPanel, BorderLayout.CENTER);
         refreshHoldingsList();
     }
 
@@ -196,28 +191,36 @@ public class PortfolioAppUI extends JFrame {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setBackground(new Color(0, 36, 90));
         buttonPanel.setOpaque(true);
-        buttonPanel.setPreferredSize(new java.awt.Dimension(WIDTH, 70)); 
-        buttonPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 20, 15));
+        buttonPanel.setPreferredSize(new java.awt.Dimension(WIDTH, 110)); 
+        buttonPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 20, 10));
 
         JButton addButton = new JButton("Add New Holding");
         JButton buyExistingButton = new JButton("Buy Existing Holding");
         JButton topMoverButton = new JButton("Show Top Mover");
         JButton showAllButton = new JButton("Show All Holdings");
+        JButton saveButton = new JButton("Save");
+        JButton loadButton = new JButton("Load");
 
-        addButton.setPreferredSize(new Dimension(180, 40));
-        buyExistingButton.setPreferredSize(new Dimension(180, 40));
-        topMoverButton.setPreferredSize(new Dimension(180, 40));
-        showAllButton.setPreferredSize(new Dimension(180, 40));
+        addButton.setPreferredSize(new Dimension(200, 40));
+        buyExistingButton.setPreferredSize(new Dimension(200, 40));
+        topMoverButton.setPreferredSize(new Dimension(200, 40));
+        showAllButton.setPreferredSize(new Dimension(200, 40));
+        saveButton.setPreferredSize(new Dimension(200, 40));
+        loadButton.setPreferredSize(new Dimension(200, 40));
 
         addButton.setFont(BUTTON_FONT);
         buyExistingButton.setFont(BUTTON_FONT);
         topMoverButton.setFont(BUTTON_FONT);
         showAllButton.setFont(BUTTON_FONT);
+        saveButton.setFont(BUTTON_FONT);
+        loadButton.setFont(BUTTON_FONT);
 
         buttonPanel.add(addButton);
         buttonPanel.add(buyExistingButton);
         buttonPanel.add(topMoverButton);
         buttonPanel.add(showAllButton);
+        buttonPanel.add(saveButton);
+        buttonPanel.add(loadButton);
 
         add(buttonPanel, BorderLayout.SOUTH);
 
@@ -250,11 +253,70 @@ public class PortfolioAppUI extends JFrame {
             }
         });
 
+        saveButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                PortfolioAppUI.this.savePortfolio();
+            }
+        });
+
+        loadButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                PortfolioAppUI.this.loadPortfolio();
+            }
+        }); 
+
         addButton.setForeground(Color.BLACK);
         buyExistingButton.setForeground(Color.BLACK);
         topMoverButton.setForeground(Color.BLACK);
         showAllButton.setForeground(Color.BLACK);
+        saveButton.setForeground(Color.BLACK);
+        loadButton.setForeground(Color.BLACK);
 
+    }
+
+    private void savePortfolio() {
+        JsonWriter writer = new JsonWriter(DATA_PATH);
+
+        try {
+            writer.open();
+            writer.write(portfolio);
+            writer.close();
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Saved portfolio to " + DATA_PATH,
+                "Successfully saved.",
+                JOptionPane.INFORMATION_MESSAGE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Could not open " + DATA_PATH + " for writing",
+                "Error occurred while saving.",
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void loadPortfolio() {
+        JsonReader reader = new JsonReader(DATA_PATH);
+
+        try {
+            portfolio = reader.read();
+            refreshHoldingsList();
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Loaded portfolio from " + DATA_PATH,
+                "Load successful",
+                JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Could not read from " + DATA_PATH + ".",
+                "Error occurred while loading.",
+                JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     // MODIFIES: this, portfolio
