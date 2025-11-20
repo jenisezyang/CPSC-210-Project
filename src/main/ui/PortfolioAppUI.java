@@ -372,6 +372,13 @@ public class PortfolioAppUI extends JFrame {
         }
 
         Holding top = portfolio.topMover();
+        String message = "Your current top mover:\n" + formatHolding(top);
+
+        JOptionPane.showMessageDialog(
+            this,
+            message,
+            "Top Mover",
+            JOptionPane.INFORMATION_MESSAGE);
 
         holdingsListModel.clear();
         holdingsListModel.addElement(formatHolding(top));
