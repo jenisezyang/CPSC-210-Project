@@ -230,7 +230,7 @@ public class PortfolioAppUI extends JFrame {
     }
 
     private JButton createBuyExistButton() {
-        JButton button = makeButton("Add New Holding");
+        JButton button = makeButton("Buy Existing Holding");
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -241,7 +241,7 @@ public class PortfolioAppUI extends JFrame {
     }
 
     private JButton createTopMoverButton() {
-        JButton button = makeButton("Add New Holding");
+        JButton button = makeButton("Show Top Mover");
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -252,7 +252,7 @@ public class PortfolioAppUI extends JFrame {
     }
 
     private JButton createShowAllButton() {
-        JButton button = makeButton("Add New Holding");
+        JButton button = makeButton("View All Holdings");
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -263,7 +263,7 @@ public class PortfolioAppUI extends JFrame {
     }
 
     private JButton createSaveButton() {
-        JButton button = makeButton("Add New Holding");
+        JButton button = makeButton("Save Portfolio");
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -274,7 +274,7 @@ public class PortfolioAppUI extends JFrame {
     }
 
     private JButton createLoadButton() {
-        JButton button = makeButton("Add New Holding");
+        JButton button = makeButton("Load Portfolio");
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
