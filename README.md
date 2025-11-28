@@ -67,3 +67,9 @@ Thu Nov 27 22:30:07 PST 2025
 Purchased an additional 90 shares of TSLA at price900.0
 Thu Nov 27 22:30:08 PST 2025
 Viewed top mover: TSLA
+
+## Phase 4: Task 3
+If I had more time to work on this Project, I would try to make it more similar to the real world by introducing an abstract class called Asset that's extended by classes representing the real types of securities in the world, including Bonds, ETFs and Futures. Each subclass would encapsulate its own valuation rules, yield or coupon calculations, and risk characteristics, while the portfolio would operate on the more general Asset abstraction instead of a specific Stock type.
+
+This change would increase complexity, since the methods and calculations for each asset type would diverge and become more domain-specific (for example, bond pricing and duration vs. equity price movements). However, it would also make the design more scalable and realistic. In other words, the design would move closer to a flexible, production-style portfolio system instead of a single-asset demo. Structurally, I would refactor it by changing up the responsibilities between the classes and making it have better coupling overall. For instance, having done Task 2 and Task 3 in a row, the UI and the persistance classes are now very coupled, with PortfolioAppUI directly connecting with JsonWriter and JsonReader. I think a better design to lower coupling would be to introduce a class like PortfolioManager which can be the line of communication between PortfolioAppUI and the JsonReader/JsonWriter. 
+
