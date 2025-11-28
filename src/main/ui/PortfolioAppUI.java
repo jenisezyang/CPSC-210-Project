@@ -188,92 +188,100 @@ public class PortfolioAppUI extends JFrame {
     }
 
     private void addButtonPanel() {
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setBackground(new Color(0, 36, 90));
-        buttonPanel.setOpaque(true);
-        buttonPanel.setPreferredSize(new java.awt.Dimension(WIDTH, 110)); 
-        buttonPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 20, 10));
+        JPanel buttonPanel = createButtonPanel();
 
-        JButton addButton = new JButton("Add New Holding");
-        JButton buyExistingButton = new JButton("Buy Existing Holding");
-        JButton topMoverButton = new JButton("Show Top Mover");
-        JButton showAllButton = new JButton("Show All Holdings");
-        JButton saveButton = new JButton("Save");
-        JButton loadButton = new JButton("Load");
-
-        addButton.setPreferredSize(new Dimension(200, 40));
-        buyExistingButton.setPreferredSize(new Dimension(200, 40));
-        topMoverButton.setPreferredSize(new Dimension(200, 40));
-        showAllButton.setPreferredSize(new Dimension(200, 40));
-        saveButton.setPreferredSize(new Dimension(200, 40));
-        loadButton.setPreferredSize(new Dimension(200, 40));
-
-        addButton.setFont(BUTTON_FONT);
-        buyExistingButton.setFont(BUTTON_FONT);
-        topMoverButton.setFont(BUTTON_FONT);
-        showAllButton.setFont(BUTTON_FONT);
-        saveButton.setFont(BUTTON_FONT);
-        loadButton.setFont(BUTTON_FONT);
-
-        buttonPanel.add(addButton);
-        buttonPanel.add(buyExistingButton);
-        buttonPanel.add(topMoverButton);
-        buttonPanel.add(showAllButton);
-        buttonPanel.add(saveButton);
-        buttonPanel.add(loadButton);
+        buttonPanel.add(createAddButton());
+        buttonPanel.add(createBuyExistButton());
+        buttonPanel.add(createTopMoverButton());
+        buttonPanel.add(createShowAllButton());
+        buttonPanel.add(createSaveButton());
+        buttonPanel.add(createLoadButton());
 
         add(buttonPanel, BorderLayout.SOUTH);
 
-        addButton.addActionListener(new ActionListener() {
+    }
+
+    private JPanel createButtonPanel() {
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setBackground(new Color(0, 36, 90));
+        buttonPanel.setOpaque(true);
+        buttonPanel.setPreferredSize(new java.awt.Dimension(WIDTH, 150)); 
+        buttonPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 20, 10));
+        return buttonPanel;
+    }
+
+    private JButton makeButton(String text) {
+        JButton button = new JButton(text);
+        button.setPreferredSize(new Dimension(200, 60));
+        button.setFont(BUTTON_FONT);
+        button.setForeground(Color.BLACK);
+        return button;
+    }
+
+    private JButton createAddButton() {
+        JButton button = makeButton("Add New Holding");
+        button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 handleAddNewHolding();
             }
         });
+        return button;
+    }
 
-        buyExistingButton.addActionListener(new ActionListener() {
+    private JButton createBuyExistButton() {
+        JButton button = makeButton("Add New Holding");
+        button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 handleBuyExistingHolding();
             }
-
         });
+        return button;
+    }
 
-        topMoverButton.addActionListener(new ActionListener() {
+    private JButton createTopMoverButton() {
+        JButton button = makeButton("Add New Holding");
+        button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 showTopMover();
             }
         });
+        return button;
+    }
 
-        showAllButton.addActionListener(new ActionListener() {
+    private JButton createShowAllButton() {
+        JButton button = makeButton("Add New Holding");
+        button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 refreshHoldingsList();
             }
         });
+        return button;
+    }
 
-        saveButton.addActionListener(new ActionListener() {
+    private JButton createSaveButton() {
+        JButton button = makeButton("Add New Holding");
+        button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                PortfolioAppUI.this.savePortfolio();
+                savePortfolio();
             }
         });
+        return button;
+    }
 
-        loadButton.addActionListener(new ActionListener() {
+    private JButton createLoadButton() {
+        JButton button = makeButton("Add New Holding");
+        button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                PortfolioAppUI.this.loadPortfolio();
+                loadPortfolio();
             }
-        }); 
-
-        addButton.setForeground(Color.BLACK);
-        buyExistingButton.setForeground(Color.BLACK);
-        topMoverButton.setForeground(Color.BLACK);
-        showAllButton.setForeground(Color.BLACK);
-        saveButton.setForeground(Color.BLACK);
-        loadButton.setForeground(Color.BLACK);
-
+        });
+        return button;
     }
 
     private void savePortfolio() {
