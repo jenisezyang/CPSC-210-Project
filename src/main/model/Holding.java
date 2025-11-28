@@ -25,7 +25,7 @@ public class Holding implements Writable {
 
         EventLog.getInstance().logEvent(
             new Event("Created holding for " + stock.getTicker()
-            + "with" + initShares + " shares @ " + initPrice));
+            + " with " + initShares + " shares @ " + initPrice));
     }
 
     // EFFECTS: gets the asset that this holding is a part of
