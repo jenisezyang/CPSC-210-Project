@@ -36,3 +36,34 @@ I'm aiming to pursue a career within finance and computer science and I've also 
 - You can locate my visual component by running PortfolioAppUI and seeing the splash screen
 - You can save the state of my application by clicking the "Save" button
 - YOu can load the state of my application by clicking the "Load button
+
+## Phase 4: Task 2
+New Portfolio Created
+Thu Nov 27 22:27:16 PST 2025
+Created holding for TSLAwith100 shares @ 90.0
+Thu Nov 27 22:27:16 PST 2025
+Opened new position in TSLA with 100 shares at price 90.0
+Thu Nov 27 22:28:34 PST 2025
+Created holding for CDIwith100 shares @ 583.0
+Thu Nov 27 22:28:34 PST 2025
+Opened new position in CDI with 100 shares at price 583.0
+Thu Nov 27 22:29:07 PST 2025
+Created holding for BMOwith90 shares @ 175.99
+Thu Nov 27 22:29:07 PST 2025
+Opened new position in BMO with 90 shares at price 175.99
+Thu Nov 27 22:29:19 PST 2025
+Bought 87 shares ofBMO at price 140.21. Previous shares: 90, New shares: 177. Previous average cost: 175.99, New average cost: 158.40322033898306
+Thu Nov 27 22:29:19 PST 2025
+Purchased an additional 87 shares of BMO at price140.21
+Thu Nov 27 22:29:44 PST 2025
+Viewed top mover: BMO
+Thu Nov 27 22:29:58 PST 2025
+Bought 73 shares ofCDI at price 500.0. Previous shares: 100, New shares: 173. Previous average cost: 583.0, New average cost: 547.9768786127167
+Thu Nov 27 22:29:58 PST 2025
+Purchased an additional 73 shares of CDI at price500.0
+Thu Nov 27 22:30:07 PST 2025
+Bought 90 shares ofTSLA at price 900.0. Previous shares: 100, New shares: 190. Previous average cost: 90.0, New average cost: 473.6842105263158
+Thu Nov 27 22:30:07 PST 2025
+Purchased an additional 90 shares of TSLA at price900.0
+Thu Nov 27 22:30:08 PST 2025
+Viewed top mover: TSLA

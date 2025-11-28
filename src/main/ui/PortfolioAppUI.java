@@ -6,6 +6,8 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
@@ -25,6 +27,8 @@ import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.Event;
+import model.EventLog;
 import model.Holding;
 import model.Portfolio;
 import persistence.JsonReader;
@@ -56,6 +60,14 @@ public class PortfolioAppUI extends JFrame {
         setLayout(new BorderLayout());
 
         portfolio = new Portfolio();
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                savePortfolio();
+                printEventLog();
+            }
+        });
 
         addMenuBar();
         addHoldingsPanel();
@@ -180,7 +192,7 @@ public class PortfolioAppUI extends JFrame {
         double unrealizedPL = h.unrealizedPL(currentPrice, avgCost);
         double percentReturn = h.percentReturn(currentPrice, avgCost);
 
-        return ticker + " -" + name
+        return ticker + " - " + name
                 + ", " + shares + " shares @ $" + avgCost
                 + " | Current: $" + currentPrice
                 + " | P/L: $" + unrealizedPL
@@ -488,5 +500,15 @@ public class PortfolioAppUI extends JFrame {
             splashLabel,
             "Welcome to your Stock Portfolio Tracker!",
             JOptionPane.PLAIN_MESSAGE);
+    }
+
+    private void printEventLog() {
+        EventLog eventLog = EventLog.getInstance();
+        StringBuilder stringBuilder = new StringBuilder();
+        for (Event event : eventLog) {
+            stringBuilder.append(event.toString()).append("\n");
+        }
+        System.out.println("Event Log:");
+        System.out.println(stringBuilder.toString());
     }
 }

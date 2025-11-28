@@ -18,6 +18,7 @@ public class Portfolio implements Writable {
 
     public Portfolio() {
         this.holdings = new ArrayList<>();
+        EventLog.getInstance().logEvent(new Event("New Portfolio Created"));
     }
 
     // EFFECTS: returns the complete list of holdings in this portfolio
@@ -34,6 +35,10 @@ public class Portfolio implements Writable {
         Stock newStock = new Stock(ticker, name, price, exchange, sector);
         Holding newHolding = new Holding(newStock, price, shares);
         holdings.add(newHolding);
+
+        EventLog.getInstance().logEvent(
+                new Event("Opened new position in " + ticker
+                        + " with " + shares + " shares at price " + price));
     }
 
     // REQUIRES: price > 0, shares > 0, holding with this ticker exists in Portfolio
@@ -42,8 +47,18 @@ public class Portfolio implements Writable {
     // EFFECTS: updates the existing holding with the new purchase
     public void buy(String ticker, double price, int shares) {
         Holding holding = getHoldingByName(ticker);
-        holding.buy(price, shares);
-        holding.getStock().setCurrentPrice(price);
+        if (holding != null) {
+            holding.buy(price, shares);
+            holding.getStock().setCurrentPrice(price);
+
+            EventLog.getInstance().logEvent(
+                    new Event("Purchased an additional " + shares + " shares of " + ticker
+                            + " at price" + price));
+        } else {
+            EventLog.getInstance().logEvent(
+                    new Event("Attempt buy failed. Holding " + ticker + " not found."));
+        }
+
     }
 
     // EFFECTS: takes in a ticker and returns the holding
@@ -53,7 +68,7 @@ public class Portfolio implements Writable {
         }
 
         ticker = ticker.trim();
-        
+
         for (Holding h : holdings) {
             if (h.getStock().getTicker().equals(ticker)) {
                 return h;
@@ -66,9 +81,18 @@ public class Portfolio implements Writable {
     // in Portfolio already
     // MODIFIES: this
     // EFFECTS: updates the existing holding with the new sale
-    public void sell(String name, double price, int shares) {
-        Holding holding = getHoldingByName(name);
-        holding.sell(price, shares);
+    public void sell(String ticker, double price, int shares) {
+        Holding holding = getHoldingByName(ticker);
+        if (holding != null) {
+            holding.sell(price, shares);
+
+            EventLog.getInstance().logEvent(
+                    new Event("Sold " + shares + " shares of" + ticker
+                            + " at price $" + price));
+        } else {
+            EventLog.getInstance().logEvent(
+                    new Event("Attempted sell failed: holding " + ticker + " not found"));
+        }
     }
 
     // EFFECTS: returns total unrealized profit/loss across all holdings in
@@ -100,9 +124,10 @@ public class Portfolio implements Writable {
             }
         }
 
+        EventLog.getInstance().logEvent(new Event("Viewed top mover: " + topMover.getStock().getTicker()));
+        
         return topMover;
     }
-
 
     @Override
     public JSONObject toJson() {
