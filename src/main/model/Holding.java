@@ -22,6 +22,10 @@ public class Holding implements Writable {
         this.stock = stock;
         this.avgCost = initPrice;
         this.shares = initShares;
+
+        EventLog.getInstance().logEvent(
+            new Event("Created holding for " + stock.getTicker()
+            + "with" + initShares + " shares @ " + initPrice));
     }
 
     // EFFECTS: gets the asset that this holding is a part of
@@ -52,17 +56,35 @@ public class Holding implements Writable {
     // EFFECTS: updates the holding to reflect this additional purchase
     // and recalculates the average price
     public void buy(double price, int qty) {
+        int oldShares = this.shares;
+        double oldAvgCost = this.avgCost;
+
         int newTotal = this.shares + qty;
         this.avgCost = ((this.avgCost * this.shares) + (price * qty)) / newTotal;
         this.shares = newTotal;
+
+        EventLog.getInstance().logEvent(
+            new Event("Bought " + qty + " shares of" + stock.getTicker()
+            + " at price " + price
+            + ". Previous shares: " + oldShares
+            + ", New shares: " + this.shares
+            + ". Previous average cost: " + oldAvgCost
+            + ", New average cost: " + this.avgCost));
     }
 
     // REQUIRES: price > 0, shares held > qty and qty must be integer
     // MODIFIES: this
     // EFFECTS: updates the holding to reflect the shares sold
     public void sell(double price, int qty) {
+        int oldShares = this.shares;
         this.shares -= qty;
         stock.setCurrentPrice(price);
+
+        EventLog.getInstance().logEvent(
+            new Event("Sold " + qty + " shares of" + stock.getTicker()
+            + " at price " + price
+            + ". Previous shares: " + oldShares
+            + ", New shares: " + this.shares));
     }
 
     // EFFECTS: calculates the market value of the holding based on the current
