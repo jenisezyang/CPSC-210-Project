@@ -24,8 +24,8 @@ public class Holding implements Writable {
         this.shares = initShares;
 
         EventLog.getInstance().logEvent(
-            new Event("Created holding for " + stock.getTicker()
-            + " with " + initShares + " shares @ " + initPrice));
+                new Event("Created holding for " + stock.getTicker()
+                        + " with " + initShares + " shares @ " + initPrice));
     }
 
     // EFFECTS: gets the asset that this holding is a part of
@@ -64,12 +64,12 @@ public class Holding implements Writable {
         this.shares = newTotal;
 
         EventLog.getInstance().logEvent(
-            new Event("Bought " + qty + " shares of" + stock.getTicker()
-            + " at price " + price
-            + ". Previous shares: " + oldShares
-            + ", New shares: " + this.shares
-            + ". Previous average cost: " + oldAvgCost
-            + ", New average cost: " + this.avgCost));
+                new Event("Bought " + qty + " shares of" + stock.getTicker()
+                        + " at price " + price
+                        + ". Previous shares: " + oldShares
+                        + ", New shares: " + this.shares
+                        + ". Previous average cost: " + oldAvgCost
+                        + ", New average cost: " + this.avgCost));
     }
 
     // REQUIRES: price > 0, shares held > qty and qty must be integer
@@ -81,10 +81,10 @@ public class Holding implements Writable {
         stock.setCurrentPrice(price);
 
         EventLog.getInstance().logEvent(
-            new Event("Sold " + qty + " shares of" + stock.getTicker()
-            + " at price " + price
-            + ". Previous shares: " + oldShares
-            + ", New shares: " + this.shares));
+                new Event("Sold " + qty + " shares of" + stock.getTicker()
+                        + " at price " + price
+                        + ". Previous shares: " + oldShares
+                        + ", New shares: " + this.shares));
     }
 
     // EFFECTS: calculates the market value of the holding based on the current
@@ -120,7 +120,7 @@ public class Holding implements Writable {
         json.put("avgCost", getAvgCost());
         json.put("shares", getShares());
 
-        return json; //stub
+        return json; // stub
     }
 
 }
