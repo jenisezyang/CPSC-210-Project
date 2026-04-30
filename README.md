@@ -17,7 +17,7 @@ The portfolio tracker will contain methods that allows users to calculate:
 - the top positive or negative mover of all time
 
 ## Area of Interest 
-I'm aiming to pursue a career within finance and computer science and I've also recently been getting into investments myself so I think it would be interesting to try and build something that others can use to start getting into investing. 
+I'm aiming to pursue a career within finance and computer science and I've also recently been getting into investments myself so I think it would be very interesting to try and build something that others can use to start getting into investing. 
 
 ## User Stories 
 - As a user, I want to add a new stock to my portfolio by entering the ticker, current price (purchase price), and number of shares so I can start tracking it.
